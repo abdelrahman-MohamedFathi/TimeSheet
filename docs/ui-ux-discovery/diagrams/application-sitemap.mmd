@@ -1,0 +1,48 @@
+flowchart TD
+    %% Application Sitemap - TimeSheet
+    %% Green = implemented, Red = missing/dead link
+
+    Root[("/") Home / Dashboard]
+    
+    subgraph Navbar["Top Navigation (Navbar)"]
+        Brand[Brand: "DashBoard"]:::missing
+        Nav1[Dashboard]:::implemented
+        Nav2[Employees]:::missing
+        Nav3[Tasks]:::missing
+        Nav4[Projects]:::missing
+    end
+    
+    subgraph Footer["Footer Links"]
+        Privacy[Privacy]:::missing
+    end
+    
+    subgraph Pages["Pages"]
+        Dashboard[Admin Dashboard]:::implemented
+        Error[Error Page]:::implemented
+        EmployeesPage[Employees Page]:::missing
+        TasksPage[Tasks Page]:::missing
+        ProjectsPage[Projects Page]:::missing
+        PrivacyPage[Privacy Page]:::missing
+    end
+    
+    Root --> Dashboard
+    Brand -.->|Home/Index - NO CONTROLLER| Dashboard
+    Nav1 --> Dashboard
+    Nav2 -.->|Admin/Employee - MISSING ACTION| EmployeesPage
+    Nav3 -.->|Admin/Task - MISSING ACTION| TasksPage
+    Nav4 -.->|Admin/Project - MISSING ACTION| ProjectsPage
+    Privacy -.->|Home/Privacy - NO CONTROLLER| PrivacyPage
+    
+    Dashboard -.->|unhandled exception| Error
+    
+    classDef implemented fill:#e1f5e1,stroke:#2e7d32,stroke-width:2px
+    classDef missing fill:#ffebee,stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    
+    linkStyle 0 stroke:#2e7d32,stroke-width:2px
+    linkStyle 1 stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 2 stroke:#2e7d32,stroke-width:2px
+    linkStyle 3 stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 4 stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 5 stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 6 stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 7 stroke:#ff9800,stroke-width:2px,stroke-dasharray: 5 5

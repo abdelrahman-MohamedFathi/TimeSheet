@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant Browser
+    participant MVC as ASP.NET Core MVC
+    participant Controller
+    participant Service
+    participant Repository
+    participant EF as EF Core
+    participant DB as SQL Server
+
+    Browser->>MVC: GET / or /Admin/Index
+    MVC->>Controller: AdminController.Index()
+    Controller->>Service: GetTaskStatusCount()
+    Controller->>Service: GetTaskHoursCount()
+    Controller->>Service: GetDailyCompletedTask()
+    Service->>Repository: GetAllAsync()
+    Repository->>EF: LINQ Include/AsNoTracking
+    EF->>DB: SQL query
+    DB-->>EF: entities
+    EF-->>Repository: entities
+    Repository-->>Service: entities
+    Service-->>Controller: aggregate DTO lists
+    Controller-->>MVC: DashboardViewModel
+    MVC-->>Browser: Razor HTML + chart data

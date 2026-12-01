@@ -1,0 +1,78 @@
+flowchart TD
+    %% Frontend Architecture - TimeSheet ASP.NET Core MVC
+    
+    subgraph Client["Client Browser"]
+        Browser[Browser Window]
+        JS[JavaScript: jQuery + Chart.js + site.js]
+        CSS[CSS: Bootstrap 5 + site.css + _Layout.cshtml.css]
+    end
+
+    subgraph MVC["ASP.NET Core MVC Pipeline (.NET 8)"]
+        Route[Routing: {controller=Admin}/{action=Index}/{id?}]
+        AC[AdminController.Index()]
+        EC[EmployeeController.Index() - stub]
+    end
+
+    subgraph BL["Business Layer (BL)"]
+        TS[TaskService]
+        ES[EmployeeService]
+        PS[ProjectService]
+    end
+
+    subgraph DAL["Data Access Layer (DAL)"]
+        TR[TaskRepository]
+        ER[EmployeeRepository]
+        PR[ProjectRepository]
+        DB[(SQL Server: TimeSheetDB)]
+    end
+
+    subgraph Views["Razor Views (.cshtml)"]
+        IDX[Admin/Index.cshtml - Dashboard]
+        LAY[Shared/_Layout.cshtml - Master Layout]
+        ERR[Shared/Error.cshtml - Error Page]
+        VIM[_ViewImports.cshtml]
+        VST[_ViewStart.cshtml]
+    end
+
+    subgraph ViewModels["ViewModels"]
+        DVM[DashboardViewModel]
+        EVM[ErrorViewModel]
+    end
+
+    Browser --> CSS
+    Browser --> JS
+    CSS --> MVC
+    JS --> MVC
+    
+    MVC --> Route
+    Route --> AC
+    Route -.-> EC[MISSING VIEW]
+    
+    AC --> TS
+    AC -.-> ES[NOT USED]
+    AC -.-> PS[NOT USED]
+    
+    TS --> TR
+    TR --> DB
+    
+    AC --> DVM
+    DVM --> IDX
+    
+    IDX --> LAY
+    LAY --> IDX[RenderBody]
+    
+    IDX --> JS[window.chartData]
+    JS --> ChartJS[(Chart.js CDN)]
+    
+    MVC -.-> ERR[Exception Handler: /Home/Error - NO CONTROLLER]
+    
+    style Client fill:#e1f5e1,stroke:#333
+    style MVC fill:#fff3e0,stroke:#333
+    style BL fill:#e3f2fd,stroke:#333
+    style DAL fill:#f3e5f5,stroke:#333
+    style Views fill:#fce4ec,stroke:#333
+    style ViewModels fill:#e8f5e9,stroke:#333
+    
+    linkStyle 7 stroke:#ff9800,stroke-width:2px
+    linkStyle 11 stroke:#ff9800,stroke-width:2px
+    linkStyle 15 stroke:#ff9800,stroke-width:2px

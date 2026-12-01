@@ -1,0 +1,9 @@
+flowchart LR
+    Browser["Browser"] --> MVC["ASP.NET Core MVC<br/>TimeSheet PL"]
+    MVC --> Controller["Controllers<br/>AdminController / EmployeeController"]
+    Controller --> Service["BL Services"]
+    Service --> Repository["DAL Repositories"]
+    Repository --> EF["EF Core DbContext"]
+    EF --> SQL["SQL Server TimeSheetDB"]
+    MVC --> Razor["Razor Views"]
+    MVC --> Static["Bootstrap / jQuery / Chart.js"]

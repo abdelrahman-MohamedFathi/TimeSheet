@@ -1,0 +1,31 @@
+erDiagram
+    EMPLOYEE ||--o{ ETASK : "assigned"
+    PROJECT ||--o{ ETASK : "contains"
+
+    EMPLOYEE {
+        int EmployeeId PK
+        string EmployeeName
+        string EmployeeEmail
+        string PhoneNumber
+        string Address
+        decimal Salary
+        int AzureObjectId
+    }
+    PROJECT {
+        int ProjectId PK
+        string ProjectName
+        string ProjectDescription
+        datetime DateTime
+    }
+    ETASK {
+        int TaskId PK
+        string TaskTitle
+        string TaskDescription
+        datetime StartDate
+        datetime EndDate
+        datetime CompleteTask
+        string TaskStatus
+        string TaskCategory
+        int EmployeeId FK
+        int ProjectId FK
+    }

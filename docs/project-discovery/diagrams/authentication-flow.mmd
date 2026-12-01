@@ -1,0 +1,19 @@
+flowchart TD
+    Request["Incoming HTTP Request"] --> Routing["ASP.NET Core Routing"]
+    Routing --> Controller["MVC Controller"]
+    Controller --> NoAuth{"Authentication / Authorization?"}
+    NoAuth -->|"Not configured"| Action["Controller Action Executes"]
+    Action --> View["Razor View"]
+*** Add File: D:\A.M.F\GBG_Projects\TimeSheet-master\docs\project-discovery\diagrams\main-user-workflows.mmd
+flowchart TD
+    Start["User opens application"] --> Route["Default route -> AdminController.Index"]
+    Route --> Status["GetTaskStatusCount"]
+    Route --> Hours["GetTaskHoursCount"]
+    Route --> Trend["GetDailyCompletedTask"]
+    Status --> ViewModel["DashboardViewModel"]
+    Hours --> ViewModel
+    Trend --> ViewModel
+    ViewModel --> View["Admin Index View"]
+    View --> Charts["Chart.js card/bar/line rendering"]
+
+    Nav["Layout employee/task/project links"] --> Missing["Admin actions not implemented"]

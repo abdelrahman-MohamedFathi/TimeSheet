@@ -1,0 +1,37 @@
+flowchart TD
+    %% User Journeys - TimeSheet
+    %% Green = implemented, Red = broken
+
+    subgraph UJ1["UJ-01: View Admin Dashboard (IMPLEMENTED)"]
+        A1[User navigates to /] --> B1[AdminController.Index()]
+        B1 --> C1[TaskService aggregates data]
+        C1 --> D1[EF Core queries SQL Server]
+        D1 --> E1[DashboardViewModel created]
+        E1 --> F1[Views/Admin/Index.cshtml renders]
+        F1 --> G1[site.js initializes Chart.js charts]
+        G1 --> H1[User views cards + charts]
+    end
+
+    subgraph UJ2["UJ-02: Navigate to Employees/Tasks/Projects (BROKEN)"]
+        A2[User clicks nav link] --> B2[Request /Admin/Employee or /Admin/Task or /Admin/Project]
+        B2 --> C2[Action does not exist]
+        C2 --> D2[404 / MVC error]
+    end
+
+    subgraph UJ3["UJ-03: Access Privacy Page (BROKEN)"]
+        A3[User clicks Privacy in footer] --> B3[Request /Home/Privacy]
+        B3 --> C3[HomeController not found]
+        C3 --> D3[Error]
+    end
+
+    subgraph UJ4["UJ-04: Error Recovery (BROKEN HANDLER)"]
+        A4[Exception occurs] --> B4[UseExceptionHandler /Home/Error]
+        B4 --> C4[HomeController not found]
+        C4 --> D4[Secondary error / no error page]
+    end
+
+    classDef implemented fill:#e1f5e1,stroke:#2e7d32,stroke-width:2px
+    classDef broken fill:#ffebee,stroke:#c62828,stroke-width:2px,stroke-dasharray: 5 5
+    
+    class A1,B1,C1,D1,E1,F1,G1,H1 implemented;
+    class A2,B2,C2,D2,A3,B3,C3,D3,A4,B4,C4,D4 broken;
