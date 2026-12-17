@@ -1,40 +1,90 @@
 ﻿@model DashboardViewModel
 @{
-    ViewBag.Title = "Admin Dashboard";
+    ViewData["Title"] = "Admin Overview";
+    var totalTasks = Model.DashboardCard?.Sum(c => c.TaskCount) ?? 0;
+    var pendingCount = Model.DashboardCard?.FirstOrDefault(c => c.Status.ToString() == "Pending")?.TaskCount ?? 0;
+    var inProgressCount = Model.DashboardCard?.FirstOrDefault(c => c.Status.ToString() == "InProgress")?.TaskCount ?? 0;
+    var completedCount = Model.DashboardCard?.FirstOrDefault(c => c.Status.ToString() == "Completed")?.TaskCount ?? 0;
 }
 
-<div class="row mt-3">
-    @foreach (var card in Model.DashboardCard)
-    {
-        string cardClass = card.Status.ToString() switch
-        {
-            "InProgress" => "bg-secondary text-white",
-            "Pending" => "bg-danger text-white",
-            "Completed" => "bg-success text-white",
-            _ => "bg-secondary text-white"
-        };
+<div class="gbg-header">
+    <div>
+        <div class="gbg-kicker">01 // EXECUTIVE SUMMARY</div>
+        <h1 class="gbg-title">Operations Overview</h1>
+        <p class="gbg-subtitle">Real-time task distribution, logged employee hours, and completion velocity.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Admin" asp-action="Projects" class="btn-gbg-secondary">
+            Projects <i class="fa-solid fa-folder-open"></i>
+        </a>
+        <a asp-controller="Admin" asp-action="Tasks" class="btn-gbg-primary">
+            Inspect Ledger <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
 
-        <div class="col-md-4 mb-4">
-            <div class="card text-center shadow-sm @cardClass rounded-3">
-                <div class="card-body">
-                    <h6 class="card-title fw-bold">@card.Status</h6>
-                    <p class="display-5 fw-semibold">@card.TaskCount</p>
-                </div>
+<!-- Swiss Ticker KPI Strip -->
+<div class="gbg-kpi-strip">
+    <div class="gbg-kpi-cell">
+        <div class="gbg-kpi-index">
+            <span>01 / TOTAL TASKS</span>
+            <span class="gbg-kpi-dot total"></span>
+        </div>
+        <p class="gbg-kpi-number">@totalTasks.ToString("D2")</p>
+        <div class="gbg-kpi-meta">All logged records</div>
+    </div>
+    <div class="gbg-kpi-cell">
+        <div class="gbg-kpi-index">
+            <span>02 / PENDING</span>
+            <span class="gbg-kpi-dot pending"></span>
+        </div>
+        <p class="gbg-kpi-number">@pendingCount.ToString("D2")</p>
+        <div class="gbg-kpi-meta">Awaiting start</div>
+    </div>
+    <div class="gbg-kpi-cell">
+        <div class="gbg-kpi-index">
+            <span>03 / IN PROGRESS</span>
+            <span class="gbg-kpi-dot inprogress"></span>
+        </div>
+        <p class="gbg-kpi-number">@inProgressCount.ToString("D2")</p>
+        <div class="gbg-kpi-meta">Currently active</div>
+    </div>
+    <div class="gbg-kpi-cell">
+        <div class="gbg-kpi-index">
+            <span>04 / COMPLETED</span>
+            <span class="gbg-kpi-dot completed"></span>
+        </div>
+        <p class="gbg-kpi-number">@completedCount.ToString("D2")</p>
+        <div class="gbg-kpi-meta">Closed entries</div>
+    </div>
+</div>
+
+<!-- Architectural Chart Panels -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="gbg-panel h-100">
+            <div class="gbg-panel-header">
+                <div class="gbg-panel-code"><span>FIG 01</span> HOURS BY EMPLOYEE</div>
+                <span class="font-mono small text-muted">UNIT: HRS</span>
+            </div>
+            <div class="p-4" style="position: relative; height: 300px;">
+                <canvas id="hoursChart"></canvas>
             </div>
         </div>
-    }
+    </div>
+    <div class="col-lg-6">
+        <div class="gbg-panel h-100">
+            <div class="gbg-panel-header">
+                <div class="gbg-panel-code"><span>FIG 02</span> DAILY COMPLETION VELOCITY</div>
+                <span class="font-mono small text-muted">UNIT: TASKS</span>
+            </div>
+            <div class="p-4" style="position: relative; height: 300px;">
+                <canvas id="dailyTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Charts Section -->
-<div class="mt-4">
-    <h5 class="mb-3 text-center fw-bold"> Hours per Employee</h5>
-    <canvas id="hoursChart" height="120"></canvas>
-
-    <h5 class="mt-5 mb-3 text-center fw-bold"> Daily Completed Tasks</h5>
-    <canvas id="dailyTrendChart" height="120"></canvas>
-</div>
-
-<!-- Pass Data to JS -->
 <script>
     window.chartData = {
         hours: {

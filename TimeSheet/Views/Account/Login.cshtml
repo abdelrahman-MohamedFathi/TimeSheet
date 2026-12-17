@@ -1,43 +1,46 @@
-﻿ @model LoginViewModel
+﻿@model LoginViewModel
 @{
-	ViewData["Title"] = "Log in";
-	Layout = "~/Views/Shared/_AuthenticationLayOut.cshtml";
+    ViewData["Title"] = "Log in";
+    Layout = "~/Views/Shared/_AuthenticationLayOut.cshtml";
 }
 
-<!-- Login Form --> 
-<div class="form-container">
- <form class="form active" asp-action="Login" id="login-form">   
-     <h2>Log In</h2>
-		<div asp-validation-summary="ModelOnly"></div>
-        <div class="input-group">
-            <i class="fas fa-user"></i>
-            <input asp-for="UserName" placeholder="Enter UserName" required />
+<form asp-action="Login" asp-controller="Account" method="post" id="login-form">
+    @Html.AntiForgeryToken()
 
+    <h2 class="auth-heading">Sign In</h2>
+    <p class="auth-subheading">Enter your GBG credentials to open your workspace.</p>
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="auth-field">
+        <label asp-for="UserName" class="auth-label">Username</label>
+        <div class="auth-input-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input asp-for="UserName" placeholder="e.g. Admin" autocomplete="username" required />
         </div>
-        <span class="text-danger" asp-validation-for="UserName"></span>
+        <span class="auth-validation" asp-validation-for="UserName"></span>
+    </div>
 
-        <div class="input-group">
-            <i class="fas fa-lock"></i>
-            <input asp-for="Password" placeholder="Enter Password" required />
-
+    <div class="auth-field">
+        <label asp-for="Password" class="auth-label">Password</label>
+        <div class="auth-input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input asp-for="Password" placeholder="Enter your password" autocomplete="current-password" required />
         </div>
-        <span class="text-danger" asp-validation-for="Password"></span>
-     <div class="options">   
-         <div class="remember">
-             <input asp-for="RememberMe" id="remember">
-				<label asp-for="RememberMe"></label>
-             </div>   
-         @* <a href="#" class="forgot">Forgot Password?</a>    *@
-     </div>   
-     <button  class="btn">Login</button>   
-     @* <div class="separator"><span>Or continue with</span></div>    *@
-     @* <div class="social-login">    *@
-     @*     <div class="social-btn"><i class="fab fa-google"></i></div>    *@
-     @*     <div class="social-btn"><i class="fab fa-facebook-f"></i></div>    *@
-     @*     <div class="social-btn"><i class="fab fa-twitter"></i></div>    *@
-     @* </div>  *@
- </form>
- </div>
+        <span class="auth-validation" asp-validation-for="Password"></span>
+    </div>
+
+    <div class="auth-options">
+        <label class="auth-remember" for="remember">
+            <input asp-for="RememberMe" id="remember" />
+            <span>Keep me signed in</span>
+        </label>
+    </div>
+
+    <button type="submit" class="auth-btn">
+        Enter Workspace <i class="fa-solid fa-arrow-right"></i>
+    </button>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

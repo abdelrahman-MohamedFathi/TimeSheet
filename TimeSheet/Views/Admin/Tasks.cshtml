@@ -1,47 +1,63 @@
 ﻿@model IEnumerable<GetAllTaskDTO>
 @{
-    ViewBag.Title = "Task List";
+    ViewData["Title"] = "Task Ledger";
+    var idx = 1;
 }
 
-<div class="d-flex justify-content-center align-items-center mb-4">
-    <h2 class="fs-3 fw-bold text-primary text-capitalize">📋 Task List</h2>
+<div class="gbg-header">
+    <div>
+        <div class="gbg-kicker">03 // MASTER TIME LEDGER</div>
+        <h1 class="gbg-title">All Tasks</h1>
+        <p class="gbg-subtitle">Complete audit of every task entry across all employees and projects.</p>
+    </div>
 </div>
 
-<div class="table-responsive">
-    <table class="table table-hover table-bordered align-middle text-center shadow-sm">
-        <thead class="table-dark">
-            <tr>
-                <th>@Html.DisplayNameFor(t => t.TaskName)</th>
-                <th>@Html.DisplayNameFor(t => t.EmployeeName)</th>
-                <th>@Html.DisplayNameFor(t => t.ProjectName)</th>
-                <th>@Html.DisplayNameFor(t => t.Hours)</th>
-                <th>@Html.DisplayNameFor(t => t.Status)</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var task in Model)
-            {
-                var statusbg = task.Status.ToString() switch
-                {
-                    "InProgress" => "bg-secondary text-white",
-                    "Pending" => "bg-danger text-white",
-                    "Completed" => "bg-success text-white",
-                    _ => "bg-secondary text-white"
-                };
-
-                <tr>
-                    <td class="fw-semibold">@task.TaskName</td>
-                    <td>@task.EmployeeName</td>
-                    <td>@task.ProjectName</td>
-                    <td>@task.Hours</td>
-                    <td>
-                        <span class="badge rounded-pill px-3 py-2 @statusbg">
-                            @task.Status
-                        </span>
-                    </td>
-
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+@if (Model != null && Model.Any())
+{
+    <div class="gbg-table-wrap">
+        <div class="table-responsive">
+            <table class="table gbg-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Task</th>
+                        <th>Employee</th>
+                        <th>Project</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        var stampClass = task.Status.ToString() switch
+                        {
+                            "Completed" => "gbg-stamp-completed",
+                            "InProgress" => "gbg-stamp-inprogress",
+                            "Pending" => "gbg-stamp-pending",
+                            _ => "gbg-stamp-inprogress"
+                        };
+                        <tr>
+                            <td class="gbg-row-num">@((idx++).ToString("D2"))</td>
+                            <td class="fw-bold">@task.TaskName</td>
+                            <td class="text-capitalize">@task.EmployeeName</td>
+                            <td class="text-muted">@task.ProjectName</td>
+                            <td class="font-mono fw-bold">@task.Hours.ToString("0.00") <span class="text-muted fw-normal">HRS</span></td>
+                            <td>
+                                <span class="gbg-stamp @stampClass">[ @task.Status ]</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="gbg-empty">
+        <div class="gbg-empty-code">00 // EMPTY LEDGER</div>
+        <h5 class="font-display fw-bold mb-1">No tasks logged yet</h5>
+        <p class="text-muted mb-0">Entries submitted by employees will be recorded here automatically.</p>
+    </div>
+}

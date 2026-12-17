@@ -1,66 +1,64 @@
 ﻿@model IEnumerable<ProjectTasksViewModel>
-
 @{
-    ViewData["Title"] = "TasksPerProject";
+    ViewData["Title"] = "Project Tasks";
+    var idx = 1;
 }
 
-<div class="d-flex justify-content-center align-items-center mb-4">
-    <h2 class="fs-3 text-primary text-capitalize">
-    @ViewBag.ProjectName 
-    </h2>
+<div class="gbg-header">
+    <div>
+        <div class="gbg-kicker">DOSSIER // PROJECT TASKS</div>
+        <h1 class="gbg-title text-capitalize">@ViewBag.ProjectName</h1>
+        <p class="gbg-subtitle">All task entries assigned under this project.</p>
+    </div>
+    <a asp-controller="Admin" asp-action="Projects" class="btn-gbg-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
 </div>
 
-
-
 @if (Model != null && Model.Any())
-
 {
-    <div class="table-responsive">
-        <table class="table table-hover table-bordered align-middle text-center shadow-sm rounded">
-            <thead class="table-primary text-dark">
-                <tr>
-                    <th>@Html.DisplayNameFor(t => t.Title)</th>
-                    <th>@Html.DisplayNameFor(t=>t.Description)</th>
-                    <th>@Html.DisplayNameFor(t => t.StartDate)</th>
-                    <th>@Html.DisplayNameFor(t=>t.EndDate)</th>
-                    <th>@Html.DisplayNameFor(t=>t.Status)</th>
-                </tr>
-            </thead>
-            <tbody class="table-light">
-                @foreach (var task in Model)
-                {
+    <div class="gbg-table-wrap">
+        <div class="table-responsive">
+            <table class="table gbg-table">
+                <thead>
                     <tr>
-                        <td class="fw-semibold text-capitalize">@task.Title</td>
-                        <td>@task.Description</td>
-                        <td>@task.StartDate</td>
-                        <td>@task.EndDate</td>
-                        @{
-                            var statusbg = task.Status.ToString() switch
-                            {
-                                "InProgress" => "bg-secondary text-white",
-                                "Pending" => "bg-danger text-white",
-                                "Completed" => "bg-success text-white",
-                                _ => "bg-secondary text-white"
-                            };
-                        }
-
-                        <td>
-                            <span class="badge rounded-pill px-3 py-2 @statusbg">
-                                @task.Status
-                            </span>
-                        </td>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Status</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        var stampClass = task.Status.ToString() switch
+                        {
+                            "Completed" => "gbg-stamp-completed",
+                            "InProgress" => "gbg-stamp-inprogress",
+                            "Pending" => "gbg-stamp-pending",
+                            _ => "gbg-stamp-inprogress"
+                        };
+                        <tr>
+                            <td class="gbg-row-num">@((idx++).ToString("D2"))</td>
+                            <td class="fw-bold text-capitalize">@task.Title</td>
+                            <td class="text-muted">@task.Description</td>
+                            <td class="font-mono small">@task.StartDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td class="font-mono small">@task.EndDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td><span class="gbg-stamp @stampClass">[ @task.Status ]</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 }
-
 else
 {
-    <div class="alert alert-warning text-center fw-semibold shadow-sm rounded">
-        <i class="fa-solid fa-triangle-exclamation me-2"></i>
-        No Tasks found for this project.
+    <div class="gbg-empty">
+        <div class="gbg-empty-code">00 // NO TASKS</div>
+        <h5 class="font-display fw-bold mb-1">No tasks logged for this project</h5>
+        <p class="text-muted mb-0">Tasks submitted under this project will be listed here.</p>
     </div>
 }
-

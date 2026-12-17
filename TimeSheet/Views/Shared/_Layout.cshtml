@@ -1,83 +1,105 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var userName = User.Identity?.Name ?? "User";
+    var homeController = User.IsInRole("Admin") ? "Admin" : "Employee";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TimeSheet</title>
+    <title>@ViewData["Title"] — Global Brands TimeSheet</title>
+    <link rel="icon" type="image/png" href="~/images/gbg-logo.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link href="~/lib/fontawesome/css/all.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TimeSheet.styles.css" asp-append-version="true" />
-   
-
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm custom-navbar">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="fa-solid fa-chart-line"></i> DashBoard
+        <nav class="navbar navbar-expand-lg gbg-navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="@homeController" asp-action="Index">
+                    <img src="~/images/gbg-logo-white.png" alt="Global Brands Group" class="brand-logo-img" />
+                    <span class="brand-divider"></span>
+                    <span class="brand-app-tag">TIME<strong>SHEET</strong></span>
                 </a>
 
-
-
-                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-center">
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
                     @if (User.IsInRole("Admin"))
                     {
-                        <ul class="navbar-nav">
+                        <ul class="navbar-nav me-auto">
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Admin" asp-action="Index"><i class="fa-solid fa-house"></i> Dashboard</a>
+                                <a class="nav-link @(currentController == "Admin" && currentAction == "Index" ? "active" : "")"
+                                   asp-controller="Admin" asp-action="Index">
+                                    01 / Overview
+                                </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Admin" asp-action="Employees"><i class="fa-solid fa-users"></i> Employees</a>
+                                <a class="nav-link @(currentController == "Admin" && currentAction == "Employees" ? "active" : "")"
+                                   asp-controller="Admin" asp-action="Employees">
+                                    02 / Employees
+                                </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Admin" asp-action="Tasks"><i class="fa-solid fa-tasks"></i> Tasks</a>
+                                <a class="nav-link @(currentController == "Admin" && currentAction == "Tasks" ? "active" : "")"
+                                   asp-controller="Admin" asp-action="Tasks">
+                                    03 / Tasks
+                                </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Admin" asp-action="Projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+                                <a class="nav-link @(currentController == "Admin" && (currentAction == "Projects" || currentAction == "TaskInfo" || currentAction == "EmployeesInfo") ? "active" : "")"
+                                   asp-controller="Admin" asp-action="Projects">
+                                    04 / Projects
+                                </a>
                             </li>
-
                         </ul>
-
-                      
                     }
 
-                    @if(User.IsInRole("Employee")){
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Employee" asp-action="Index">
-                                <i class="fa-solid fa-diagram-project"></i> MyTasks
-                            </a>
-                        </li>
-                    </ul>
+                    @if (User.IsInRole("Employee"))
+                    {
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Employee" && currentAction == "Index" ? "active" : "")"
+                                   asp-controller="Employee" asp-action="Index">
+                                    01 / My Ledger
+                                </a>
+                            </li>
+                        </ul>
                     }
 
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link btn btn-danger" asp-controller="Account" asp-action="Login">
-                                Sign Out
-                            </a>
-                        </li>
-                    </ul>
-                  
+                    <div class="d-flex flex-wrap align-items-center gap-2 py-3 py-lg-0">
+                        <span class="gbg-clock d-none d-xl-inline-flex">
+                            <span class="gbg-clock-dot"></span>
+                            <span class="js-live-clock">--:--:--</span>
+                        </span>
+                        <span class="gbg-user-tag">
+                            <i class="fa-solid fa-user me-1" style="color: var(--signal);"></i> @userName
+                        </span>
+                        <a class="btn-signout" asp-controller="Account" asp-action="Logout">
+                            Sign Out <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="container">
-        <main role="main" class="pb-3">
+    <div class="container gbg-main">
+        <main role="main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="text-center">
-        <div class="container">
-            <p>&copy; 2025 - <strong>TimeSheet</strong></p>
+    <footer>
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>&copy; 2026 <strong>Global Brands Group</strong> // TimeSheet Ledger</span>
+            <span>Internal Operations System</span>
         </div>
     </footer>
 
@@ -88,6 +110,5 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>

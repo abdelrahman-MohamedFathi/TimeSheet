@@ -1,99 +1,123 @@
 ﻿$(document).ready(function () {
     var toastElement = $('#myToast');
-    toastElement.toast('show'); // Show toast automatically
-    setTimeout(function () {
-        toastElement.fadeOut(); // Hide the toast after 5 seconds
-    }, 5000);
+    if (toastElement.length) {
+        toastElement.toast('show');
+        setTimeout(function () {
+            toastElement.fadeOut();
+        }, 4500);
+    }
 });
 
+// Live chronograph clock
+function updateChronographClocks() {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    var ss = String(now.getSeconds()).padStart(2, '0');
+    var str = hh + ':' + mm + ':' + ss;
+    document.querySelectorAll('.js-live-clock').forEach(function (el) {
+        el.textContent = str;
+    });
+}
+setInterval(updateChronographClocks, 1000);
 
 document.addEventListener("DOMContentLoaded", function () {
-    if (window.chartData) {
-        // ================= BAR CHART =================
-        var ctx1 = document.getElementById('hoursChart').getContext('2d');
-        new Chart(ctx1, {
-            type: 'bar',
-            data: {
-                labels: window.chartData.hours.labels,
-                datasets: [{
-                    label: 'Hours per Employee',
-                    data: window.chartData.hours.values,
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.7)',
-                        'rgba(255, 99, 132, 0.7)',
-                        'rgba(255, 206, 86, 0.7)',
-                        'rgba(75, 192, 192, 0.7)',
-                        'rgba(153, 102, 255, 0.7)',
-                        'rgba(255, 159, 64, 0.7)'
-                    ],
-                    borderColor: '#fff',
-                    borderWidth: 2,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#333',
-                        titleColor: '#fff',
-                        bodyColor: '#fff',
-                        borderWidth: 1,
-                        borderColor: '#555'
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { stepSize: 5 }
-                    }
-                }
-            }
-        });
+    updateChronographClocks();
 
-        // ================= LINE CHART =================
-        var ctx2 = document.getElementById('dailyTrendChart').getContext('2d');
-        new Chart(ctx2, {
-            type: 'line',
-            data: {
-                labels: window.chartData.dailyTrend.labels,
-                datasets: [{
-                    label: 'Completed Tasks',
-                    data: window.chartData.dailyTrend.values,
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: 'rgba(75, 192, 192, 1)',
-                    pointHoverRadius: 6,
-                    tension: 0.4,
-                    fill: true
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        labels: { color: '#333', font: { size: 14 } }
-                    },
-                    tooltip: {
-                        backgroundColor: '#444',
-                        titleColor: '#fff',
-                        bodyColor: '#eee',
-                        borderWidth: 1,
-                        borderColor: '#222'
-                    }
+    if (window.chartData) {
+        var hoursCanvas = document.getElementById('hoursChart');
+        if (hoursCanvas) {
+            var ctx1 = hoursCanvas.getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: window.chartData.hours.labels,
+                    datasets: [{
+                        label: 'Logged Hours',
+                        data: window.chartData.hours.values,
+                        backgroundColor: function (context) {
+                            return context.dataIndex % 2 === 0 ? '#111111' : '#e84a27';
+                        },
+                        borderRadius: 0,
+                        maxBarThickness: 42
+                    }]
                 },
-                scales: {
-                    x: {
-                        ticks: { color: '#555' }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111111',
+                            titleFont: { family: 'JetBrains Mono', size: 12 },
+                            bodyFont: { family: 'JetBrains Mono', size: 12 },
+                            cornerRadius: 0,
+                            padding: 10
+                        }
                     },
-                    y: {
-                        beginAtZero: true,
-                        ticks: { color: '#555', stepSize: 1 }
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#44403c', font: { family: 'JetBrains Mono', size: 11 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e7e5e4' },
+                            ticks: { color: '#78716c', font: { family: 'JetBrains Mono', size: 11 } }
+                        }
                     }
                 }
-            }
-        });
+            });
+        }
+
+        var trendCanvas = document.getElementById('dailyTrendChart');
+        if (trendCanvas) {
+            var ctx2 = trendCanvas.getContext('2d');
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: window.chartData.dailyTrend.labels,
+                    datasets: [{
+                        label: 'Completed Tasks',
+                        data: window.chartData.dailyTrend.values,
+                        borderColor: '#e84a27',
+                        backgroundColor: 'rgba(232, 74, 39, 0.12)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#111111',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.15,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111111',
+                            titleFont: { family: 'JetBrains Mono', size: 12 },
+                            bodyFont: { family: 'JetBrains Mono', size: 12 },
+                            cornerRadius: 0,
+                            padding: 10
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#44403c', font: { family: 'JetBrains Mono', size: 11 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#e7e5e4' },
+                            ticks: { color: '#78716c', stepSize: 1, font: { family: 'JetBrains Mono', size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
     }
 });

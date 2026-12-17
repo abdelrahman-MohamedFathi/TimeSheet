@@ -1,50 +1,55 @@
-﻿
-@model IEnumerable<GetAllEmployeeDTO>
-
+﻿@model IEnumerable<GetAllEmployeeDTO>
 @{
-    ViewData["Title"] = "EmployeesPerProject";
-   
+    ViewData["Title"] = "Project Employees";
+    var idx = 1;
 }
 
-<div class="d-flex justify-content-center align-items-center mb-4">
-    <h2 class="fs-3 text-primary text-capitalize">
-        @ViewBag.ProjectName
-    </h2>
+<div class="gbg-header">
+    <div>
+        <div class="gbg-kicker">DOSSIER // CONTRIBUTORS</div>
+        <h1 class="gbg-title text-capitalize">@ViewBag.ProjectName</h1>
+        <p class="gbg-subtitle">Team members who have logged tasks on this project.</p>
+    </div>
+    <a asp-controller="Admin" asp-action="Projects" class="btn-gbg-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Projects
+    </a>
 </div>
 
 @if (Model != null && Model.Any())
-
 {
-    <div class="table-responsive">
-        <table class="table table-hover table-bordered align-middle text-center shadow-sm rounded">
-            <thead class="table-primary text-dark">
-                <tr>
-                    <th>@Html.DisplayNameFor(e => e.Name)</th>
-                    <th>@Html.DisplayNameFor(e => e.Email)</th>
-                    <th>@Html.DisplayNameFor(e => e.Address)</th>
-                    <th>@Html.DisplayNameFor(e => e.PhoneNumber)</th>
-                </tr>
-            </thead>
-            <tbody class="table-light">
-                @foreach (var employee in Model)
-                {
+    <div class="gbg-table-wrap">
+        <div class="table-responsive">
+            <table class="table gbg-table">
+                <thead>
                     <tr>
-                        <td class="fw-semibold text-capitalize">@employee.Name</td>
-                        <td>@employee.Email</td>
-                        <td>@(employee.Address ?? "Unknown")</td>
-                        <td>@(employee.PhoneNumber ?? "Unknown")</td>
-                       
+                        <th>#</th>
+                        <th>Employee</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var employee in Model)
+                    {
+                        <tr>
+                            <td class="gbg-row-num">@((idx++).ToString("D2"))</td>
+                            <td class="fw-bold text-capitalize">@employee.Name</td>
+                            <td class="font-mono small text-muted">@employee.Email</td>
+                            <td class="font-mono small">@(employee.PhoneNumber ?? "—")</td>
+                            <td>@(employee.Address ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 }
-
-else{
-<div class="alert alert-warning text-center fw-semibold shadow-sm rounded">
-    <i class="fa-solid fa-triangle-exclamation me-2"></i>
-    No employees found for this project.
-</div>
+else
+{
+    <div class="gbg-empty">
+        <div class="gbg-empty-code">00 // NO CONTRIBUTORS</div>
+        <h5 class="font-display fw-bold mb-1">No employees assigned yet</h5>
+        <p class="text-muted mb-0">Employees who log work on this project will appear here.</p>
+    </div>
 }
-

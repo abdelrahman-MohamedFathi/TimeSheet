@@ -1,51 +1,60 @@
 ﻿@model IEnumerable<GetAllProjectsDTO>
-
 @{
-    ViewBag.Title = "Projects";
+    ViewData["Title"] = "Projects";
+    var idx = 1;
 }
 
-<div class="d-flex justify-content-center align-items-center mb-4">
-    <h2 class="fs-3 fw-bold text-primary text-capitalize">
-        <i class="fa-solid fa-folder-open"></i> Project List
-    </h2>
+<div class="gbg-header">
+    <div>
+        <div class="gbg-kicker">04 // PROJECT DOSSIERS</div>
+        <h1 class="gbg-title">Projects</h1>
+        <p class="gbg-subtitle">Active projects, contributor headcount, task volume, and completion progress.</p>
+    </div>
 </div>
 
-<div class="row g-4">
-    @foreach (var project in Model)
-    {
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100 border-0">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="card-title fw-bold text-capitalize text-primary mb-0">
-                            @project.Name
-                        </h5>
-                        <span class="badge bg-success">
-                            @project.PrecentageOfCompletence%
-                        </span>
+@if (Model != null && Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var project in Model)
+        {
+            var code = $"PRJ-{(idx++).ToString("D2")}";
+            <div class="col-md-6 col-lg-4">
+                <div class="gbg-dossier-card">
+                    <div class="gbg-dossier-top">
+                        <span>@code</span>
+                        <span style="color: var(--signal);">@project.PrecentageOfCompletence% DONE</span>
                     </div>
-
-                    <p class="card-text text-muted">@project.Description</p>
-
-                    <div class="d-flex flex-wrap gap-2">
-                        <a asp-action="EmployeesInfo" asp-route-id="@project.Id">
-                            <span class="badge p-2 bg-info text-dark rounded-3 fs-6">
-                                👥 @project.NoOfEmployees Employees
-                            </span>
+                    <div class="gbg-dossier-body">
+                        <h5 class="font-display fw-bold text-capitalize mb-2">@project.Name</h5>
+                        <p class="text-muted small mb-4 flex-grow-1">@project.Description</p>
+                        <div>
+                            <div class="d-flex justify-content-between font-mono small mb-1">
+                                <span class="text-muted">PROGRESS</span>
+                                <span class="fw-bold">@project.PrecentageOfCompletence%</span>
+                            </div>
+                            <div class="gbg-bar">
+                                <div class="gbg-bar-fill" style="width: @project.PrecentageOfCompletence%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gbg-dossier-footer">
+                        <a asp-action="EmployeesInfo" asp-route-id="@project.Id" class="gbg-dossier-link">
+                            @project.NoOfEmployees Employees
                         </a>
-
-                        <a asp-action="TaskInfo" asp-route-id="@project.Id">
-                            <span class="badge p-2 bg-warning text-dark rounded-3 fs-6">
-                                📋 @project.NoOfTasks Tasks
-                            </span>
+                        <a asp-action="TaskInfo" asp-route-id="@project.Id" class="gbg-dossier-link">
+                            @project.NoOfTasks Tasks
                         </a>
-                       
-
-                       
                     </div>
                 </div>
             </div>
-        </div>
-    }
-</div>
-
+        }
+    </div>
+}
+else
+{
+    <div class="gbg-empty">
+        <div class="gbg-empty-code">00 // NO PROJECTS</div>
+        <h5 class="font-display fw-bold mb-1">No projects created yet</h5>
+        <p class="text-muted mb-0">Projects logged by employees will appear here as structured dossiers.</p>
+    </div>
+}

@@ -1,46 +1,92 @@
 ﻿<!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <title>@ViewData["Title"]</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Global Brands TimeSheet</title>
+    <link rel="icon" type="image/png" href="~/images/gbg-logo.png" />
     <link href="~/lib/fontawesome/css/all.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/AuthenticateStyleSheet.css"/>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="~/css/AuthenticateStyleSheet.css" asp-append-version="true" />
 </head>
 <body>
-    <div id="particles-js"></div>
-    <div class="container">
-        <div class="main">
-            <div class="tabs">
-                <div class="tab @(ViewData["Title"]?.ToString() == "Log in" ? "active" : "")">
-                    <a class="text-decoration-none text-light" asp-action="Login" asp-controller="Account">Login</a>
-                </div>
-                <div class="tab @(ViewData["Title"]?.ToString() == "Register" ? "active" : "")">
-                    <a class="text-decoration-none text-light" asp-action="Index" asp-controller="Account">Register</a>
+    <div class="auth-split">
+        <!-- Left Obsidian Editorial Showcase -->
+        <aside class="auth-showcase">
+            <div class="auth-showcase-top">
+                <img src="~/images/gbg-logo-white.png" alt="Global Brands Group" class="auth-logo-white" />
+                <div class="auth-live-clock">
+                    <span class="auth-clock-dot"></span>
+                    <span class="js-live-clock">--:--:--</span>
                 </div>
             </div>
 
+            <div class="auth-showcase-hero">
+                <div class="auth-showcase-kicker">01 // INTERNAL OPERATIONS LEDGER</div>
+                <h1 class="auth-showcase-title">
+                    EVERY HOUR.<br />
+                    ACCOUNTED<span>.</span>
+                </h1>
+                <p class="auth-showcase-desc">
+                    Precision time tracking for Global Brands Group teams. Log daily tasks, monitor project velocity, and review operational output in one unified ledger.
+                </p>
+            </div>
 
-        @RenderBody()
+            <div class="auth-showcase-specs">
+                <div>
+                    <div class="auth-spec-label">SYSTEM</div>
+                    <div class="auth-spec-val">TIMESHEET</div>
+                </div>
+                <div>
+                    <div class="auth-spec-label">ACCESS</div>
+                    <div class="auth-spec-val">ROLE-BASED</div>
+                </div>
+                <div>
+                    <div class="auth-spec-label">STATUS</div>
+                    <div class="auth-spec-val">LIVE // 2026</div>
+                </div>
+            </div>
+        </aside>
 
+        <!-- Right Warm Paper Form Side -->
+        <main class="auth-form-side">
+            <div class="auth-mobile-brand">
+                <img src="~/images/gbg-logo.png" alt="Global Brands Group" />
+            </div>
+
+            <div class="auth-panel">
+                <div class="auth-mode-bar">
+                    <a class="auth-mode-link @(ViewData["Title"]?.ToString() == "Log in" ? "active" : "")"
+                       asp-action="Login" asp-controller="Account">
+                        01 / Sign In
+                    </a>
+                    <a class="auth-mode-link @(ViewData["Title"]?.ToString() == "Register" ? "active" : "")"
+                       asp-action="Index" asp-controller="Account">
+                        02 / Register
+                    </a>
+                </div>
+
+                @RenderBody()
+            </div>
+
+            <div class="auth-copyright">
+                &copy; 2026 Global Brands Group &mdash; TimeSheet Ledger
+            </div>
+        </main>
     </div>
-    </div>
-
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/fontawesome/js/all.min.js"></script>
-    <script src="~/js/AuthenticationLayOut.js"></script>
+    <script>
+        function tickAuthClock() {
+            var d = new Date();
+            var s = String(d.getHours()).padStart(2, '0') + ':' +
+                    String(d.getMinutes()).padStart(2, '0') + ':' +
+                    String(d.getSeconds()).padStart(2, '0');
+            document.querySelectorAll('.js-live-clock').forEach(function (el) { el.textContent = s; });
+        }
+        tickAuthClock();
+        setInterval(tickAuthClock, 1000);
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
-
-
-
-
-
-
-      
-
-        
